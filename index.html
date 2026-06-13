@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Train Ticket Booking System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            text-align: center;
+        }
+
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Train Ticket Booking</h2>
+
+    <input type="text" id="name" placeholder="Passenger Name">
+
+    <select id="train">
+        <option value="">Select Train</option>
+        <option value="Rajdhani Express">Rajdhani Express</option>
+        <option value="Shatabdi Express">Shatabdi Express</option>
+        <option value="Duronto Express">Duronto Express</option>
+    </select>
+
+    <input type="text" id="from" placeholder="From">
+
+    <input type="text" id="to" placeholder="To">
+
+    <input type="date" id="date">
+
+    <button onclick="bookTicket()">Book Ticket</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function bookTicket() {
+    let name = document.getElementById("name").value;
+    let train = document.getElementById("train").value;
+    let from = document.getElementById("from").value;
+    let to = document.getElementById("to").value;
+    let date = document.getElementById("date").value;
+
+    if(name === "" || train === "" || from === "" || to === "" || date === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let pnr = Math.floor(Math.random() * 1000000);
+
+    document.getElementById("result").innerHTML =
+        "<h3>Ticket Booked Successfully!</h3>" +
+        "PNR Number: " + pnr + "<br>" +
+        "Passenger: " + name + "<br>" +
+        "Train: " + train + "<br>" +
+        "Route: " + from + " → " + to + "<br>" +
+        "Journey Date: " + date;
+}
+</script>
+
+</body>
+</html>
